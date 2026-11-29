@@ -36,7 +36,7 @@ return [
         ],
         [
             'en' => ['title' => 'Price alerts', 'desc' => '[shortlist_price_alerts] + Shortlist > Price Alerts: email on price drops or back-in-stock.'],
-            'pl' => ['title' => 'Alerty cenowe', 'desc' => 'Shortcode [shortlist_price_alerts] + Shortlist > Price Alerts: e-mail przy spadku ceny lub powrocie na magazyn.'],
+            'pl' => ['title' => 'Alerty cenowe', 'desc' => 'Shortcode [shortlist_price_alerts] + Shortlist > Price Alerts: e-mail przy spadku ceny lub ponownej dostępności produktu.'],
         ],
     ],
 ];
