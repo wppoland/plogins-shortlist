@@ -519,17 +519,19 @@ final class Settings implements HasHooks
         $anchor  = '--' . $panelId;
 
         return sprintf(
-            '<span class="shortlist-help">'
+            // The anchor name lives on the wrapper so the button (anchor-name) and its
+            // sibling panel (position-anchor) both inherit it.
+            '<span class="shortlist-help" style="%4$s">'
             . '<button type="button" class="shortlist-help__toggle" '
             . 'popovertarget="%1$s" aria-expanded="false" aria-details="%1$s" '
-            . 'style="%4$s" aria-label="%2$s">?</button>'
+            . 'aria-label="%2$s">?</button>'
             . '<span id="%1$s" class="shortlist-help__panel" popover role="tooltip">%3$s</span>'
             . '</span>',
             esc_attr($panelId),
             /* translators: accessible name for the help button. */
             esc_attr__('More information', 'plogins-shortlist'),
             esc_html($text),
-            esc_attr('--shortlist-anchor:' . $anchor . ';anchor-name:' . $anchor . ';'),
+            esc_attr('--shortlist-anchor:' . $anchor . ';'),
         );
     }
 

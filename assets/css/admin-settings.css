@@ -114,7 +114,6 @@
    which is still fully usable. */
 .shortlist-help__panel {
   inline-size: min(320px, 90vw);
-  margin: 0;
   padding: 0.75rem 0.9rem;
   font-size: 13px;
   line-height: 1.5;
@@ -134,7 +133,7 @@
     inset: auto;
     inset-block-start: anchor(bottom);
     inset-inline-start: anchor(start);
-    margin-block-start: 6px;
+    margin: 6px 0 0;
     position-try-fallbacks: flip-block, flip-inline;
   }
 }
