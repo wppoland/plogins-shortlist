@@ -17,10 +17,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'The full Shortlist PRO roadmap ships in the current release.',
-        'pl' => 'Wszystkie funkcje PRO z roadmapy Shortlist są dostępne w bieżącym wydaniu.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Multiple named lists', 'desc' => 'The [shortlist_lists] shortcode to create, switch and delete lists; each list keeps its own products.'],
