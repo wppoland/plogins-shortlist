@@ -48,3 +48,11 @@ glotpress-import/
 # wp.org serves translations from translate.wordpress.org, and a package that
 # ships its own is what pended reel.
 /languages/*.json
+
+# Session notes and agent config never ship.
+/HANDOFF.md
+/CLAUDE.md
+/AGENTS.md
+/.claude
+/.agents
+/.cursor
