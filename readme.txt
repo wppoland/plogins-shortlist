@@ -1,6 +1,6 @@
 === Shortlist - Wishlist for WooCommerce ===
 Contributors: motylanogha
-Tags: woocommerce, wishlist, product wishlist, save for later, favourites
+Tags: wishlist, woocommerce wishlist, wishlist for woocommerce, product wishlist, add to wishlist
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
