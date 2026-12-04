@@ -71,7 +71,7 @@ require __DIR__ . '/../uninstall.php';
 
 $expected = ['user:shortlist_pro_banner_dismissed'];
 foreach ([1, 2, 3] as $site) {
-    array_push($expected, "{$site}:query:DROP TABLE IF EXISTS {$px($site)}shortlist_items", "{$site}:shortlist_settings", "{$site}:shortlist_db_version");
+    array_push($expected, "{$site}:query:DROP TABLE IF EXISTS {$px($site)}shortlist_items", "{$site}:shortlist_settings", "{$site}:shortlist_db_version", "{$site}:cron:shortlist_prune_guests");
 }
 sort($expected);
 sort($deleted);

@@ -28,6 +28,9 @@ function shortlist_uninstall_site(): void
     // Remove plugin options.
     delete_option('shortlist_settings');
     delete_option('shortlist_db_version');
+
+    // Cron is per site, and a delete can arrive without a deactivation.
+    wp_clear_scheduled_hook('shortlist_prune_guests');
 }
 
 // Everything above is stored per site, so a network uninstall has to visit
