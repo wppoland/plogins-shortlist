@@ -26,6 +26,7 @@ final class ShortlistPrivacyService implements HasHooks
     {
         add_filter('wp_privacy_personal_data_exporters', [$this, 'registerExporters']);
         add_filter('wp_privacy_personal_data_erasers', [$this, 'registerErasers']);
+        add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
     }
 
     /**
@@ -118,5 +119,24 @@ final class ShortlistPrivacyService implements HasHooks
             'messages'       => [],
             'done'           => true,
         ];
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Shortlist - Wishlist for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'plogins-shortlist'),
+                '<a href="https://plogins.com/plogins-shortlist/privacy/">plogins.com/plogins-shortlist/privacy/</a>',
+            ))),
+        );
     }
 }

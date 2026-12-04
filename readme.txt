@@ -164,6 +164,12 @@ Shortlist does not connect to any external service. Saving and removing items ha
 
 Plogins Shortlist is fully translatable and ships the `plogins-shortlist.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Shortlist stores each visitor's wishlist (product IDs tied to the user account, or to a random guest ID in a cookie) in a table in your WordPress database and registers a personal data exporter and eraser for it; it sends no data off-site.
+
+Full details: [plogins.com/plogins-shortlist/privacy/](https://plogins.com/plogins-shortlist/privacy/)
+
 == Changelog ==
 
 = 1.1.12 =
