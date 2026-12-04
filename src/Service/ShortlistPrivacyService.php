@@ -17,6 +17,8 @@ final class ShortlistPrivacyService implements HasHooks
 {
     private const PAGE_SIZE = 100;
 
+    public const PRUNE_HOOK = 'shortlist_prune_guests';
+
     public function __construct(
         private readonly WishlistTableRepository $repository,
     ) {
@@ -27,6 +29,23 @@ final class ShortlistPrivacyService implements HasHooks
         add_filter('wp_privacy_personal_data_exporters', [$this, 'registerExporters']);
         add_filter('wp_privacy_personal_data_erasers', [$this, 'registerErasers']);
         add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
+        add_action(self::PRUNE_HOOK, [$this, 'pruneGuests']);
+        add_action('init', [$this, 'schedulePrune']);
+    }
+
+    /**
+     * Guest rows are keyed by the cookie only, which lives six months.
+     */
+    public function schedulePrune(): void
+    {
+        if (! wp_next_scheduled(self::PRUNE_HOOK)) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', self::PRUNE_HOOK);
+        }
+    }
+
+    public function pruneGuests(): void
+    {
+        $this->repository->pruneGuestsOlderThan(gmdate('Y-m-d H:i:s', time() - MONTH_IN_SECONDS * 6));
     }
 
     /**

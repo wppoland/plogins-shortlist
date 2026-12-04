@@ -4,7 +4,7 @@ Tags: wishlist, woocommerce wishlist, wishlist for woocommerce, product wishlist
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -166,11 +166,14 @@ Plogins Shortlist is fully translatable and ships the `plogins-shortlist.pot` te
 
 == Privacy ==
 
-Shortlist stores each visitor's wishlist (product IDs tied to the user account, or to a random guest ID in a cookie) in a table in your WordPress database and registers a personal data exporter and eraser for it; it sends no data off-site.
+Shortlist stores each visitor's wishlist (product IDs tied to the user account, or to a random guest ID in a cookie) in a table in your WordPress database and registers a personal data exporter and eraser for it. Guest wishlists older than the six month cookie are deleted by a daily task. It sends no data off-site.
 
 Full details: [plogins.com/plogins-shortlist/privacy/](https://plogins.com/plogins-shortlist/privacy/)
 
 == Changelog ==
+
+= 1.1.13 =
+* Fixed: guest wishlists older than the six month cookie are now deleted by a daily task instead of staying forever.
 
 = 1.1.12 =
 * Fix: the "?" help panels on the settings screen open under their button instead of the top left corner. Removed an unused field from the PRO notice config that still carried old release wording.

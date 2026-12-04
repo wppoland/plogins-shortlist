@@ -203,6 +203,23 @@ final class WishlistTableRepository implements WishlistRepository
     }
 
     /**
+     * Delete guest rows (session id, no user) created before the given GMT time.
+     */
+    public function pruneGuestsOlderThan(string $gmt): int
+    {
+        global $wpdb;
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, prepared below.
+        return (int) $wpdb->query(
+            $wpdb->prepare(
+                'DELETE FROM %i WHERE session_id IS NOT NULL AND user_id IS NULL AND created_at < %s',
+                $this->table(),
+                $gmt,
+            ),
+        );
+    }
+
+    /**
      * @return list<array{id: int, product_id: int, created_at: string}>
      */
     public function findItemsByUser(int $userId, int $limit = 100, int $offset = 0): array

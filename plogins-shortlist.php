@@ -3,7 +3,7 @@
  * Plugin Name:       Shortlist - Wishlist for WooCommerce
  * Plugin URI:        https://plogins.com/plogins-shortlist/
  * Description:        Lightweight, accessible WooCommerce wishlist - guest + customer lists, AJAX, My Account, shortcode, no jQuery
- * Version:           1.1.12
+ * Version:           1.1.13
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -25,13 +25,17 @@ namespace Shortlist;
 
 defined('ABSPATH') || exit;
 
-const VERSION     = '1.1.12';
+const VERSION     = '1.1.13';
 const PLUGIN_FILE = __FILE__;
 
 define('SHORTLIST_DIR', plugin_dir_path(__FILE__));
 define('SHORTLIST_URL', plugin_dir_url(__FILE__));
 
 require_once __DIR__ . '/autoload.php';
+
+register_deactivation_hook(__FILE__, static function (): void {
+    wp_clear_scheduled_hook('shortlist_prune_guests');
+});
 
 // HPOS + cart/checkout blocks compatibility.
 add_action('before_woocommerce_init', static function (): void {
