@@ -71,6 +71,8 @@ Shortlist only loads its stylesheet and script on the pages where the wishlist a
 * [Waitlist - Back in Stock for WooCommerce](https://plogins.com/plogins-waitlist/) - out-of-stock simple products on the wishlist show Waitlist's sign-up form right there; out-of-stock variable products link to their page. Switch: "Show the waitlist form on out-of-stock items on the wishlist", on by default.
 * [Versus - Product Compare for WooCommerce](https://plogins.com/plogins-versus/) - with two or more saved products, a "Compare these" button opens them in the comparison table.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Shortlist Pro ==
 
 Shortlist Pro is a separate paid plugin that extends Shortlist.
